@@ -5,11 +5,11 @@ Laboratorní přístroje Praha
 ## Obsah
 
 * [Úvod](#Úvod)
-* [Grafická jednotka](#Grafická-jednotka)
-* [Propojovací kabel](#Propojovací-kabel)
-* [Ovládací program](#Ovládací-program)
-* [Externí linky](#Externí-linky)
-* [Kontakt](#Kontakt)
+* [Grafická jednotka](#grafická-jednotka)
+* [Propojovací kabel](#propojovací-kabel)
+* [Ovládací program](#ovládací-program)
+* [Externí linky](#externí-linky)
+* [Kontakt](#kontakt)
 
 ## Úvod
 
