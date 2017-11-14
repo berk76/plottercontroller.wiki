@@ -25,9 +25,9 @@ Všechny úkony při kreslení a výpisu řídí vnitřní procesor mikropočít
 
 ### Původní dokumentace
 
-* [Původní technická dokumentace](/dwl/XY4150_Puvodni_Technicka_Dokumentace.pdf)
-* [Modul styku Spectrum](/dwl/XY4150_Modul_Styku.pdf)
-* [Návod k použití](/dwl/XY4150_Navod.pdf)
+* [Původní technická dokumentace](/berk76/plottercontroller/wiki/dwl/XY4150_Puvodni_Technicka_Dokumentace.pdf)
+* [Modul styku Spectrum](/berk76/plottercontroller/wiki/dwl/XY4150_Modul_Styku.pdf)
+* [Návod k použití](/berk76/plottercontroller/wiki/dwl/XY4150_Navod.pdf)
 
 ### Záznamová pera
 
@@ -66,7 +66,7 @@ PC-printer port       XY4131        XY4140        XY4150
 
 GPIO rozhraní Raspberry PI pracuje s napětím 3,3V, zatímco grafická jednotka s napětím 5V. Pokud byste tedy propojili Raspberry s jednotkou napřímo, tak byste Raspberry zničili. Propojení provedeme pomocí tranzistorového rozhraní zapojeného dle následujícího schematu.
 
-![Schéma zapojení](/dwl/schemeit-project.png)
+[[/dwl/schemeit-project.png|Schéma zapojení]]
 
 [![RPi is drawing](https://img.youtube.com/vi/rBLfUTozy2g/0.jpg)](http://www.youtube.com/watch?v=rBLfUTozy2g)
   
