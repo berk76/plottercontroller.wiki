@@ -4,12 +4,12 @@ Laboratorní přístroje Praha
 
 ## Obsah
 
-* Úvod
-* Grafická jednotka
-* Propojovací kabel
-* Ovládací program
-* Externí linky
-* Kontakt
+* [Úvod](#Úvod)
+* [Grafická jednotka](#Grafická-jednotka)
+* [Propojovací kabel](#Propojovací-kabel)
+* [Ovládací program](#Ovládací-program)
+* [Externí linky](#Externí-linky)
+* [Kontakt](#Kontakt)
 
 ## Úvod
 
@@ -55,12 +55,12 @@ Druhou možností je použití trubičkových per CENTROGRAF plněných tuší r
 ### Propojení PC s plotrem přes paralelní port
 
 ```
-            PC-printer port       XY4131        XY4140        XY4150
-                4 ------------------ 1 ----------- 1 ----------- 1
-                5 ------------------ 2 ----------- 2 ----------- 2
-                3 ------------------ 3 ----------- 3 ----------- 3
-                2 ------------------ 4 ----------- 4 ----------- 4
-                18------------------ 6 ----------- 6 ----------- 6
+PC-printer port       XY4131        XY4140        XY4150
+    4 ------------------ 1 ----------- 1 ----------- 1
+    5 ------------------ 2 ----------- 2 ----------- 2
+    3 ------------------ 3 ----------- 3 ----------- 3
+    2 ------------------ 4 ----------- 4 ----------- 4
+    18------------------ 6 ----------- 6 ----------- 6
 ```
 ### Propojení Raspberry PI s plotrem přes GPIO
 
@@ -83,8 +83,8 @@ Cílem tohoto projektu je rekonstrukce ovládacího programu a jeho implementace
 Pro sestavení programu budete potřebovat překladač jazyka c a utilitu make. V případě Linuxu provedete instalaci překladače a utility make například takto: 
 
 ```
-            apt-get install gcc
-            apt-get install make
+apt-get install gcc
+apt-get install make
 ```
 
 V případě Windows doporučuji použít [MinGW](http://www.mingw.org/).
@@ -94,14 +94,14 @@ V prostředí DOSu je možné projekt zkompilovat v [Turbo C 2.01](http://dn.cod
 Projekt rozbalte do adresáře PlotterController. Aktuální verzi můžete stáhnout přímo z Githubu:
 
 ```
-            git clone https://github.com/berk76/plottercontroller PlotterController
+git clone https://github.com/berk76/plottercontroller PlotterController
 ``` 
 
 Program sestavte následujícím způsobem: 
 
 ```
-            cd PlotterController
-            make
+cd PlotterController
+make
 ```
 
 Výsledkem je spustitelný soubor plotter_controller. Po jeho spuštění se objeví menu s demo příklady.
@@ -117,42 +117,42 @@ V prostředí MS Windows je potřba povolit přímý přístup na paralelní por
 PlotterController je knihovna funkcí pro práci s grafickou jednotkou. Příklad použití je zde: 
 
 ```c
-            #include <stdio.h>
-            #include "printer.h"
-            #include "graph.h"
-            #include "text.h"
+#include <stdio.h>
+#include "printer.h"
+#include "graph.h"
+#include "text.h"
 
 
-            int main(int argc, char **argv) {
+int main(int argc, char **argv) {
 
-                PRINTER *prn;
-                if ((prn = pr_create_printer(PARPORT, "/dev/parport0")) == NULL) {
-                    fprintf(stderr, "Error: Cannot access port\n");
-                    return -1;
-                }
+        PRINTER *prn;
+        if ((prn = pr_create_printer(PARPORT, "/dev/parport0")) == NULL) {
+                fprintf(stderr, "Error: Cannot access port\n");
+                return -1;
+        }
 
-                pr_init(prn);                   /* Inicializace jednotky */
-                POSITION paper = pr_get_max_position(prn);
+        pr_init(prn);                   /* Inicializace jednotky */
+        POSITION paper = pr_get_max_position(prn);
 
-                xy_vr(prn, paper.x, 0);         /* Vykresí čáru na pozici (vector relative) */
-                xy_vr(prn, 0,paper.y);
-                xy_vr(prn, -paper.x,0);
-                xy_vr(prn, 0,-paper.y);
-                xy_vr(prn, paper.x,paper.y);
-                xy_mr(prn, 0,-paper.y);         /* Přesune se na pozici (move relative) */
-                xy_vr(prn, -paper.x,paper.y);
+        xy_vr(prn, paper.x, 0);         /* Vykresí čáru na pozici (vector relative) */
+        xy_vr(prn, 0,paper.y);
+        xy_vr(prn, -paper.x,0);
+        xy_vr(prn, 0,-paper.y);
+        xy_vr(prn, paper.x,paper.y);
+        xy_mr(prn, 0,-paper.y);         /* Přesune se na pozici (move relative) */
+        xy_vr(prn, -paper.x,paper.y);
 
-                xy_set_font_size(8);            /* Nastaví velikost písma */
-                xy_set_text_angle(M_PI_2);      /* Nastaví orientaci textu */
-                xy_ma(prn, paper.x - 100, 100); /* Přesune se na pozici (move absolute) */
-                xy_vs(prn, 7);                  /* Nastaví rychlost 7 (velocity set) */
-                xy_write(prn, "Hello World!");  /* Vypíše text */
+        xy_set_font_size(8);            /* Nastaví velikost písma */
+        xy_set_text_angle(M_PI_2);      /* Nastaví orientaci textu */
+        xy_ma(prn, paper.x - 100, 100); /* Přesune se na pozici (move absolute) */
+        xy_vs(prn, 7);                  /* Nastaví rychlost 7 (velocity set) */
+        xy_write(prn, "Hello World!");  /* Vypíše text */
 
-                xy_hm(prn);                     /* Zaparkuje pero (home) */
+        xy_hm(prn);                     /* Zaparkuje pero (home) */
 
-                pr_close_printer(prn);
-                return 0;
-            }
+        pr_close_printer(prn);
+        return 0;
+}
 ```
 
 Kompletní výčet funkcí naleznete v souborech graph.h, text.h a hpgl.h. Další příklady použití jsou v souboru main.c.
