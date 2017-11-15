@@ -2,6 +2,8 @@
 
 Laboratorní přístroje Praha
 
+[[/dwl/xy4150.jpg|XY4150]]
+
 ## Obsah
 
 * [Úvod](#Úvod)
