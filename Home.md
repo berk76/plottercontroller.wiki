@@ -10,6 +10,7 @@ Laboratorní přístroje Praha
 * [Grafická jednotka](#grafická-jednotka)
 * [Propojovací kabel](#propojovací-kabel)
 * [Ovládací program](#ovládací-program)
+* [YouTube](#youtube)
 * [Externí linky](#externí-linky)
 * [Kontakt](#kontakt)
 
@@ -69,10 +70,6 @@ PC-printer port       XY4131        XY4140        XY4150
 GPIO rozhraní Raspberry PI pracuje s napětím 3,3V, zatímco grafická jednotka s napětím 5V. Pokud byste tedy propojili Raspberry s jednotkou napřímo, tak byste Raspberry zničili. Propojení provedeme pomocí tranzistorového rozhraní zapojeného dle následujícího schematu.
 
 [[/dwl/schemeit-project.png|Schéma zapojení]]
-
-[![RPi is drawing](https://img.youtube.com/vi/rBLfUTozy2g/0.jpg)](http://www.youtube.com/watch?v=rBLfUTozy2g)
-  
-[![RPi is typing](https://img.youtube.com/vi/3A5FSUkz8Y8/0.jpg)](http://www.youtube.com/watch?v=3A5FSUkz8Y8)
 
 ## Ovládací program
 
@@ -159,6 +156,12 @@ int main(int argc, char **argv) {
 
 Kompletní výčet funkcí naleznete v souborech graph.h, text.h a hpgl.h. Další příklady použití jsou v souboru main.c.
 Pokud byste připojili nějaký další plotter (například Alfi), rád uvítám Vaší zpětnou vazbu. 
+
+## YouTube
+
+[![RPi is drawing](https://img.youtube.com/vi/rBLfUTozy2g/0.jpg)](http://www.youtube.com/watch?v=rBLfUTozy2g)
+  
+[![RPi is typing](https://img.youtube.com/vi/3A5FSUkz8Y8/0.jpg)](http://www.youtube.com/watch?v=3A5FSUkz8Y8)
 
 ## Externí linky
 
