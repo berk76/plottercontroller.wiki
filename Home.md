@@ -22,9 +22,14 @@ Jestliže umíte pájet a znáte základy jazyka C, tak pro Vás zřejmě nebude
 
 ## Grafická jednotka
 
-Charakteristické vlastnosti grefické jednotky XY 41xx jsou: pohony os krokovými motorky, rozlišení 0,1 mm/krok, formát papíru A4 a rychlost kreslení čáry 100 mm/s.
+Charakteristické vlastnosti grefické jednotky XY 41xx jsou: 
 
-Všechny úkony při kreslení a výpisu řídí vnitřní procesor mikropočítače dle programu. Způsob programování je založen na použití mnemotechnického kódu, doplněného o případné parametry. Je tedy pro uživatele "přátelským". Sada povelů dovoluje vynášení vektorů, bodů, kružnic a kruhových oblouků, vykreslení okénka, výpis řetězců znaků libovolné velikosti v libovolném směru a s libovolnám sklonem při respektování českých a slovenských diakritických znamének, volbou typu čáry, kopii obrazovky, změnu měřítka kresby a další užitečné funkce. 
+* pohony os krokovými motorky, 
+* rozlišení 0,1 mm/krok, 
+* formát papíru A4
+* rychlost kreslení čáry 100 mm/s.
+
+Všechny úkony při kreslení a výpisu řídí vnitřní procesor mikropočítače dle programu. Způsob programování je založen na použití mnemotechnického kódu, doplněného o případné parametry. Je tedy pro uživatele "přátelský". Sada povelů dovoluje vynášení vektorů, bodů, kružnic a kruhových oblouků, vykreslení okénka, výpis řetězců znaků libovolné velikosti v libovolném směru a s libovolnám sklonem při respektování českých a slovenských diakritických znamének, volbou typu čáry, kopii obrazovky, změnu měřítka kresby a další užitečné funkce. 
 
 ### Původní dokumentace
 
@@ -67,13 +72,13 @@ PC-printer port       XY4131        XY4140        XY4150
 ```
 ### Propojení Raspberry PI s plotrem přes GPIO
 
-GPIO rozhraní Raspberry PI pracuje s napětím 3,3V, zatímco grafická jednotka s napětím 5V. Pokud byste tedy propojili Raspberry s jednotkou napřímo, tak byste Raspberry zničili. Propojení provedeme pomocí tranzistorového rozhraní zapojeného dle následujícího schematu.
+GPIO rozhraní Raspberry PI pracuje s napětím 3,3V, zatímco grafická jednotka s napětím 5V. Pokud byste tedy propojili Raspberry s jednotkou napřímo, tak byste ho zničili. Propojení provedeme pomocí tranzistorového rozhraní zapojeného dle následujícího schematu.
 
 [[/dwl/schemeit-project.png|Schéma zapojení]]
 
 ## Ovládací program
 
-Společně s grafickou jednotkou byl dodávaný ovládací program napsaný v assembleru, který se zavedl do paměti počítače a umožňoval pomocí příkazů kresilt vektorovou grafiku a psát text. Na tehdejší dobu byl tento ovládací program velmi kvalitní co se poskytovaných funkcí týče.
+Společně s grafickou jednotkou byl dodávaný ovládací program superplot napsaný v assembleru, který se zavedl do paměti počítače a umožňoval pomocí příkazů kresilt vektorovou grafiku a psát text. Na tehdejší dobu byl tento ovládací program velmi kvalitní co se poskytovaných funkcí týče.
 
 Cílem tohoto projektu je rekonstrukce ovládacího programu a jeho implementace v jazyce C, krerý je snadno portovatelný na různé operační systémy a různé počítače. Existuje i překladač pro 8-bitové procesory [SDCC - Small Device C Compiler](http://sdcc.sourceforge.net/). 
 
@@ -88,7 +93,7 @@ apt-get install make
 
 V případě Windows doporučuji použít [MinGW](http://www.mingw.org/).
 
-V prostředí DOSu je možné projekt zkompilovat v [Turbo C 2.01](http://dn.codegear.com/article/20841) (které je volně ke stažení). 
+V prostředí DOSu je možné projekt zkompilovat v [Turbo C 2.01](http://dn.codegear.com/article/20841), které je volně ke stažení. 
 
 Projekt rozbalte do adresáře PlotterController. Aktuální verzi můžete stáhnout přímo z Githubu:
 
