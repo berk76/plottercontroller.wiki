@@ -164,6 +164,8 @@ Pokud byste připojili nějaký další plotter (například Alfi), rád uvítá
 
 ## YouTube
 
+Zde uvádím dvě videa, kde je jednotka XY4150 připojená k Raspberry PI a ovládaná programem PlotterController.
+
 [![RPi is drawing](https://img.youtube.com/vi/rBLfUTozy2g/0.jpg)](http://www.youtube.com/watch?v=rBLfUTozy2g)
   
 [![RPi is typing](https://img.youtube.com/vi/3A5FSUkz8Y8/0.jpg)](http://www.youtube.com/watch?v=3A5FSUkz8Y8)
