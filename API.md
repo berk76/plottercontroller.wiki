@@ -18,10 +18,10 @@ PlotterController has following architecture:
 
 API is split between following four parts:
 
-* Printer
-* Graph
-* Text
-* HPGL
+1. [Printer](#1-printer)
+1. [Graph](#2-graph)
+1. [Text](#3-text)
+1. [HPGL](#4-hpgl)
 
 ## 1 Printer
 
