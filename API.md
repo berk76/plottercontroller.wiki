@@ -1,4 +1,4 @@
-# API
+# PlotterController API Documentation
 
 PlotterController has following architecture:
 
@@ -58,7 +58,10 @@ void pr_close_printer(PRINTER *p);
 
 The first operation you should call after you get printer handle is to call
 printer initialization. It will look for paper origin and setup all internal
-values.
+values.  
+  
+Also you have to call this function each time you load new paper into your
+plotter.
 
 ```c
 void pr_init(PRINTER *p);
@@ -167,15 +170,162 @@ void pr_move(PRINTER *p, value_xy_t xy, value_direction_t direction, int repeat)
 Graphics layer supports basic drawing commands. Prototypes can be found in 
 `graph.h` file.
 
+### 2.1 Move Absolute
+
+Move pen to x, y position (absolute to origin).
+
+```c
+void xy_ma(PRINTER *p, int x, int y)
+```
+
+### 2.2 Move Relative
+
+Move pen to x, y position (relative to current position).
+
+```c
+void xy_mr(PRINTER *p, int x, int y)
+```
+
+### 2.3 Vector Absolute
+
+Draw line from current position to x, y position (absolute to origin). 
+
+```c
+void xy_va(PRINTER *p, int x, int y)
+```
+
+### 2.4 Vector Relative
+
+Draw line from current position to x, y position (relative to current position).
+
+```c
+void xy_vr(PRINTER *p, int x, int y)
+```
+
+### 2.5 Point Absolute
+
+Draw point at x, y position (absolute to origin).
+
+```c
+void xy_pa(PRINTER *p, int x, int y)
+```
+
+### 2.6 Point Relative
+
+Draw point at x, y position (relative to current position).
+
+```c
+void xy_pr(PRINTER *p, int x, int y)
+```
+
+### 2.7 Origin
+
+Set working origin [0,0] to x, y of physical origin. 
+
+```c
+void xy_og(PRINTER *p, int x, int y)
+```
+
+### 2.8 Circle
+
+Draw circle with center at current position and with r radius.
+
+```c
+void xy_cr(PRINTER *p, int r)
+```
+
+### 2.9 Arcus
+
+Draw arcus with center at current position and with r radius. Start and end of 
+arcus are in radians.
+
+```c
+void xy_ar(PRINTER *p, int r, double start_arc, double end_arc)
+```
+
+### 2.10 Home
+
+Move pen to home [0,0].
+
+```c
+void xy_hm(PRINTER *p)
+```
+
+### 2.11 Set Velocity
+
+Set velocity of drawing. Values can be from 0 to 9. Default value is 8. 
+
+```c
+void xy_vs(PRINTER *p, int v)
+```
+
+### 2.12 Transforms position
+
+Transforms position with center at current position about givend angle in 
+radians.
+
+```c
+D_POSITION _transform_position(double x, double y, double angle)
+```
+
+Returns new position:
+
+```c
+typedef struct {
+	double x;
+	double y;
+} D_POSITION;
+```
+
 
 ## 3 Text
 
 Text layer supports basic text drawing commands. Prototypes can be found in 
 `text.h` file.
 
+### 3.1 Set font size
+
+Set font size.
+
+```c
+void xy_set_font_size(int i)
+```
+
+### 3.2 Set text angle (in radians)
+
+Set text drawing angle. Given angle is in radians.
+
+```c
+void xy_set_text_angle(double angle)
+```
+
+### 3.3 Write text
+
+Write given text starting from current position.
+
+```c
+void xy_write(PRINTER *p, char *text)
+```
 
 ## 4 HPGL
 
 PlotterController also supports basic HPGL commands. Prototypes can be found in
 `hpgl.h` file.
 
+### 4.1 Draw hpgl file
+
+Reads and draw hpgl commands from given file. 
+
+```c
+void hpgl_draw_from_file(PRINTER *p, char *file_name)
+```
+
+Currently supported HPGL commands are:
+
+* PA - Plot Absolute
+* PR - Plot Relative
+* CI - Circle
+* PD - Pen Down
+* PU - Pen Up
+
+If you need to implement another see `hpgl.c` file.
