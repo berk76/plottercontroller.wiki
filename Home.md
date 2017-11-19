@@ -114,7 +114,7 @@ Výsledkem je spustitelný soubor plotter_controller. Po jeho spuštění se obj
 
 V prostředí Linuxu zkontrolujte, že máte práva pro čtení a zápis do /dev/parport0. Nepoužívejte /dev/lp0 (ten umožňuje pouze zápis a ne čtení).
 
-V prostředí MS Windows je potřba povolit přímý přístup na paralelní port. To provedete utilitou [UserPort](http://xy4150.webstones.cz/dwl/UserPort.zip) (postupujte dle přiloženého návodu).
+V prostředí MS Windows je potřba povolit přímý přístup na paralelní port. To provedete utilitou [UserPort](/berk76/plottercontroller/wiki/dwl/UserPort.zip) (postupujte dle přiloženého návodu).
 
 ### Příklad použití
 
