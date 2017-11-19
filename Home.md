@@ -159,7 +159,8 @@ int main(int argc, char **argv) {
 }
 ```
 
-Kompletní výčet funkcí naleznete v souborech graph.h, text.h a hpgl.h. Další příklady použití jsou v souboru main.c.
+Kompletní výčet funkcí nalezente v [[API]] dokumentaci. Další příklady použití jsou v souboru main.c.  
+  
 Pokud byste připojili nějaký další plotter (například Alfi), rád uvítám Vaší zpětnou vazbu. 
 
 ## YouTube

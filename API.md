@@ -26,7 +26,7 @@ API is split between following four parts:
 ## 1 Printer
 
 Printer layer supports basic commands related to particular plotter like 
-printer initalization, information about curent pen location and so on. 
+printer initialization, information about current pen location and so on. 
 Prototypes can be found in `printer.h` file.
 
 ### 1.1 Create printer instance
