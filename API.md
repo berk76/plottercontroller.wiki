@@ -328,4 +328,4 @@ Currently supported HPGL commands are:
 * PD - Pen Down
 * PU - Pen Up
 
-If you need to implement another see `hpgl.c` file.
+If you need to implement another ones see `hpgl.c` file.
