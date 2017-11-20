@@ -1,5 +1,18 @@
 # PlotterController API Documentation
 
+Complete set of functions.
+
+## 1 Table of contents
+
+1. [Table of contents](#1-table-of-contents)
+1. [Layers](#2-layers)
+1. [Printer](#3-printer)
+1. [Graph](#4-graph)
+1. [Text](#5-text)
+1. [HPGL](#6-hpgl)
+
+## 2 Layers
+
 PlotterController has following architecture:
 
 ```
@@ -16,20 +29,13 @@ PlotterController has following architecture:
 +---+---------+------+---+
 ```
 
-API is split between following four parts:
-
-1. [Printer](#1-printer)
-1. [Graph](#2-graph)
-1. [Text](#3-text)
-1. [HPGL](#4-hpgl)
-
-## 1 Printer
+## 3 Printer
 
 Printer layer supports basic commands related to particular plotter like 
 printer initialization, information about current pen location and so on. 
 Prototypes can be found in `printer.h` file.
 
-### 1.1 Create printer instance
+### 3.1 Create printer instance
 
 For printer instance creation use follofing function. Function pr_create_printer
 returns PRINTER handle.
@@ -46,15 +52,15 @@ Examples of usage in different systems:
 * In RPi v1 `pr_create_printer(GPIO, "1")` 
 * In RPi v2 `pr_create_printer(GPIO, "2")` 
 
-### 1.2 Close printer instance
+### 3.2 Close printer instance
 
 At the end of work you should release and close printer.
 
 ```c
-void pr_close_printer(PRINTER *p);
+void pr_close_printer(PRINTER *p)
 ```
 
-### 1.3 Initialize printer
+### 3.3 Initialize printer
 
 The first operation you should call after you get printer handle is to call
 printer initialization. It will look for paper origin and setup all internal
@@ -64,11 +70,11 @@ Also you have to call this function each time you load new paper into your
 plotter.
 
 ```c
-void pr_init(PRINTER *p);
+void pr_init(PRINTER *p)
 ```
 
 
-### 1.4 Return max. position
+### 3.4 Return max. position
 
 Sometime you can need to know maximal supporting size of drawing area. In this
 case you can call pr_get_max_position.
@@ -86,7 +92,7 @@ typedef struct {
 } POSITION;
 ```
 
-### 1.5 Return current position
+### 3.5 Return current position
 
 If you need to find current position you can call pr_get_current_position.
 
@@ -94,7 +100,7 @@ If you need to find current position you can call pr_get_current_position.
 POSITION pr_get_current_position(PRINTER *p)
 ```
 
-### 1.6 Set origin position
+### 3.6 Set origin position
 
 Sometime you can need to move origin position [0,0] to somewhere inside drawing
 area. In this case you will use pr_set_origin_position.
@@ -103,7 +109,7 @@ area. In this case you will use pr_set_origin_position.
 void pr_set_origin_position(PRINTER *p, int x, int y)
 ```
 
-### 1.7 Return origin position
+### 3.7 Return origin position
 
 If you will need to learn where origin position is currently placed then you
 will call pr_get_origin_position.
@@ -112,7 +118,7 @@ will call pr_get_origin_position.
 POSITION pr_get_origin_position(PRINTER *p)
 ```
 
-### 1.8 Set moving buffer
+### 3.8 Set moving buffer
 
 To set pen position you can call pr_set_moving_buffer. This function set moving
 buffer, but pen will not move physicaly until you don't call some drawing 
@@ -122,7 +128,7 @@ function.
 void pr_set_moving_buffer(PRINTER *p, int x, int y)
 ``` 
 
-### 1.9 Return moving buffer
+### 3.9 Return moving buffer
 
 To learn current drawing buffer you can call pr_get_moving_buffer function. 
 
@@ -130,7 +136,7 @@ To learn current drawing buffer you can call pr_get_moving_buffer function.
 POSITION pr_get_moving_buffer(PRINTER *p)
 ```
 
-### 1.10 Set velocity
+### 3.10 Set velocity
 
 To set drawing velocity you can call pr_set_velocity function. Velocity can be
 from 0 to 9. Default value is 8.
@@ -139,12 +145,12 @@ from 0 to 9. Default value is 8.
 void pr_set_velocity(PRINTER *p, int v)
 ``` 
 
-### 1.11 Set pen
+### 3.11 Set pen
 
 To move pen down and up you can call pr_pen function.
 
 ```c
-void pr_pen(PRINTER *p, value_pen_t value);
+void pr_pen(PRINTER *p, value_pen_t value)
 ```
 
 Value is UP or DOWN.  
@@ -156,21 +162,21 @@ typedef enum {
 } value_pen_t;
 ```
 
-### 1.12 Move
+### 3.12 Move
 
 To move you can call pr_move function but this is very low-level function and 
 you should prefer drawing functions from graph, text or hpgl section. 
 
 ```c
-void pr_move(PRINTER *p, value_xy_t xy, value_direction_t direction, int repeat);
+void pr_move(PRINTER *p, value_xy_t xy, value_direction_t direction, int repeat)
 ```
 
-## 2 Graph
+## 4 Graph
 
 Graphics layer supports basic drawing commands. Prototypes can be found in 
 `graph.h` file.
 
-### 2.1 Move Absolute
+### 4.1 Move Absolute
 
 Move pen to x, y position (absolute to origin).
 
@@ -178,7 +184,7 @@ Move pen to x, y position (absolute to origin).
 void xy_ma(PRINTER *p, int x, int y)
 ```
 
-### 2.2 Move Relative
+### 4.2 Move Relative
 
 Move pen to x, y position (relative to current position).
 
@@ -186,7 +192,7 @@ Move pen to x, y position (relative to current position).
 void xy_mr(PRINTER *p, int x, int y)
 ```
 
-### 2.3 Vector Absolute
+### 4.3 Vector Absolute
 
 Draw line from current position to x, y position (absolute to origin). 
 
@@ -194,7 +200,7 @@ Draw line from current position to x, y position (absolute to origin).
 void xy_va(PRINTER *p, int x, int y)
 ```
 
-### 2.4 Vector Relative
+### 4.4 Vector Relative
 
 Draw line from current position to x, y position (relative to current position).
 
@@ -202,7 +208,7 @@ Draw line from current position to x, y position (relative to current position).
 void xy_vr(PRINTER *p, int x, int y)
 ```
 
-### 2.5 Point Absolute
+### 4.5 Point Absolute
 
 Draw point at x, y position (absolute to origin).
 
@@ -210,7 +216,7 @@ Draw point at x, y position (absolute to origin).
 void xy_pa(PRINTER *p, int x, int y)
 ```
 
-### 2.6 Point Relative
+### 4.6 Point Relative
 
 Draw point at x, y position (relative to current position).
 
@@ -218,7 +224,7 @@ Draw point at x, y position (relative to current position).
 void xy_pr(PRINTER *p, int x, int y)
 ```
 
-### 2.7 Origin
+### 4.7 Origin
 
 Set working origin [0,0] to x, y of physical origin. 
 
@@ -226,7 +232,7 @@ Set working origin [0,0] to x, y of physical origin.
 void xy_og(PRINTER *p, int x, int y)
 ```
 
-### 2.8 Circle
+### 4.8 Circle
 
 Draw circle with center at current position and with r radius.
 
@@ -234,7 +240,7 @@ Draw circle with center at current position and with r radius.
 void xy_cr(PRINTER *p, int r)
 ```
 
-### 2.9 Arcus
+### 4.9 Arcus
 
 Draw arcus with center at current position and with r radius. Start and end of 
 arcus are in radians.
@@ -243,7 +249,7 @@ arcus are in radians.
 void xy_ar(PRINTER *p, int r, double start_arc, double end_arc)
 ```
 
-### 2.10 Home
+### 4.10 Home
 
 Move pen to home [0,0].
 
@@ -251,7 +257,7 @@ Move pen to home [0,0].
 void xy_hm(PRINTER *p)
 ```
 
-### 2.11 Set Velocity
+### 4.11 Set Velocity
 
 Set velocity of drawing. Values can be from 0 to 9. Default value is 8. 
 
@@ -259,7 +265,7 @@ Set velocity of drawing. Values can be from 0 to 9. Default value is 8.
 void xy_vs(PRINTER *p, int v)
 ```
 
-### 2.12 Transforms position
+### 4.12 Transforms position
 
 Transforms position with center at current position about givend angle in 
 radians.
@@ -278,12 +284,12 @@ typedef struct {
 ```
 
 
-## 3 Text
+## 5 Text
 
 Text layer supports basic text drawing commands. Prototypes can be found in 
 `text.h` file.
 
-### 3.1 Set font size
+### 5.1 Set font size
 
 Set font size.
 
@@ -291,7 +297,7 @@ Set font size.
 void xy_set_font_size(int i)
 ```
 
-### 3.2 Set text angle (in radians)
+### 5.2 Set text angle (in radians)
 
 Set text drawing angle. Given angle is in radians.
 
@@ -299,7 +305,7 @@ Set text drawing angle. Given angle is in radians.
 void xy_set_text_angle(double angle)
 ```
 
-### 3.3 Write text
+### 5.3 Write text
 
 Write given text starting from current position.
 
@@ -307,12 +313,12 @@ Write given text starting from current position.
 void xy_write(PRINTER *p, char *text)
 ```
 
-## 4 HPGL
+## 6 HPGL
 
 PlotterController also supports basic HPGL commands. Prototypes can be found in
 `hpgl.h` file.
 
-### 4.1 Draw hpgl file
+### 6.1 Draw hpgl file
 
 Reads and draw hpgl commands from given file. 
 
