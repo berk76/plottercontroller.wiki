@@ -36,7 +36,7 @@ Všechny úkony při kreslení a výpisu řídí vnitřní procesor mikropočít
 * [Původní technická dokumentace](/berk76/plottercontroller/wiki/dwl/XY4150_Puvodni_Technicka_Dokumentace.pdf)
 * [Modul styku Spectrum](/berk76/plottercontroller/wiki/dwl/XY4150_Modul_Styku.pdf)
 * [Návod k použití](/berk76/plottercontroller/wiki/dwl/XY4150_Navod.pdf)
-* [Ovládací program SUPERPLOTT pro ZX Spectrum](/berk76/plottercontroller/wiki/dwl/superplott.zip)
+* [Ovládací program SUPERPLOTT pro ZX Spectrum](https://github.com/oldcompcz/superplott)
 
 ### Záznamová pera
 
