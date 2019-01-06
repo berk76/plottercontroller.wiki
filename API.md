@@ -49,8 +49,8 @@ Examples of usage in different systems:
 * In Linux `pr_create_printer(PARPORT, "/dev/parport0")`
 * In FreeBSD `pr_create_printer(PARPORT, "/dev/ppi0")`
 * In DOS `pr_create_printer(PARPORT, "0x378")`
-* In RPi v1 `pr_create_printer(GPIO, "1")` 
-* In RPi v2 `pr_create_printer(GPIO, "2")` 
+* In RPi Pi, Pi Zero, Pi Zero W and Compute Module `pr_create_printer(GPIO, "1")` 
+* In RPi Pi 2, Pi 3 and Compute Module 3 `pr_create_printer(GPIO, "2")` 
 
 ### 3.2 Close printer instance
 
